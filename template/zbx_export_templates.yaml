@@ -1,0 +1,587 @@
+zabbix_export:
+  version: '6.4'
+  template_groups:
+    - uuid: 7df96b18c230490a9a0a9e2307226338
+      name: Templates
+  templates:
+    - uuid: b999834776384f24ae8109bafad3ac6f
+      template: F6005-Exporter
+      name: F6005-Exporter
+      groups:
+        - name: Templates
+      items:
+        - uuid: 8aa4ab4a09c041e0b48b060e5ee33fd0
+          name: f6005-info-raw
+          type: ZABBIX_ACTIVE
+          key: f6005-info-raw
+          delay: 1m
+          history: 365d
+          trends: '0'
+          value_type: TEXT
+        - uuid: 48020b18202546d4b6fba21d0ebf5574
+          name: f6005-lan-raw
+          type: ZABBIX_ACTIVE
+          key: f6005-lan-raw
+          history: 365d
+          trends: '0'
+          value_type: TEXT
+        - uuid: 8997255748374a9a81a489f039571f36
+          name: f6005-pon-raw
+          type: ZABBIX_ACTIVE
+          key: f6005-pon-raw
+          history: 365d
+          trends: '0'
+          value_type: TEXT
+        - uuid: 83560690ee0e408ba8d81887dca1bf0e
+          name: 'INFO - Boot Version'
+          type: DEPENDENT
+          key: f6005.info.boot_ver
+          delay: '0'
+          trends: '0'
+          value_type: TEXT
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.BootVer
+          master_item:
+            key: f6005-info-raw
+          triggers:
+            - uuid: 77c105614f424260aced99f0f5443ddb
+              expression: change(/F6005-Exporter/f6005.info.boot_ver)>1
+              name: 'F6005 Boot Version has changed'
+              opdata: 'Current value: {ITEM.LASTVALUE1}'
+              priority: INFO
+        - uuid: 3946cf3214b6488c9e39922b38658c80
+          name: 'INFO - CPU 2 Usage'
+          type: DEPENDENT
+          key: f6005.info.cpo2usage
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.CpuUsage2
+          master_item:
+            key: f6005-info-raw
+        - uuid: e1b828b1fc2e4594b6af61a67d2bd590
+          name: 'INFO - CPU 1 Usage'
+          type: DEPENDENT
+          key: f6005.info.cpu1usage
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.CpuUsage1
+          master_item:
+            key: f6005-info-raw
+        - uuid: f92cd00d46c14474a18c5fe94183f444
+          name: 'INFO - CPU 3 Usage'
+          type: DEPENDENT
+          key: f6005.info.cpu3usage
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.CpuUsage3
+          master_item:
+            key: f6005-info-raw
+        - uuid: 3adc0b62622c4d87a25b7ed4f9ac39a6
+          name: 'INFO - CPU 4 Usage'
+          type: DEPENDENT
+          key: f6005.info.cpu4usage
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.CpuUsage4
+          master_item:
+            key: f6005-info-raw
+        - uuid: 7364a99796ee4c46bc405a06053dc223
+          name: 'INFO - HardwareVer'
+          type: DEPENDENT
+          key: f6005.info.hw_ver
+          delay: '0'
+          trends: '0'
+          value_type: TEXT
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.HardwareVer
+          master_item:
+            key: f6005-info-raw
+        - uuid: 4d5f5e183c98472d8992eff4aec2e9f3
+          name: 'INFO - Memory Usage'
+          type: DEPENDENT
+          key: f6005.info.memory_usage
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.MemUsage
+          master_item:
+            key: f6005-info-raw
+        - uuid: 2141834c1f85490b9b44e442dd9f138e
+          name: 'INFO - Model Name'
+          type: DEPENDENT
+          key: f6005.info.model_name
+          delay: '0'
+          trends: '0'
+          value_type: TEXT
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.ModelName
+          master_item:
+            key: f6005-info-raw
+        - uuid: f31cb31bf34f40a8886ff9fd1b91b939
+          name: 'INFO - Serial Number'
+          type: DEPENDENT
+          key: f6005.info.serial_number
+          delay: '0'
+          trends: '0'
+          value_type: TEXT
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.SerialNumber
+          master_item:
+            key: f6005-info-raw
+        - uuid: 83f530e6d47c4c9990ad7c14fa1eb907
+          name: 'INFO - Software Version'
+          type: DEPENDENT
+          key: f6005.info.sw_ver
+          delay: '0'
+          trends: '0'
+          value_type: TEXT
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.SoftwareVer
+          master_item:
+            key: f6005-info-raw
+          triggers:
+            - uuid: 710c1cd6ff414a88af26fcb842dea9a2
+              expression: change(/F6005-Exporter/f6005.info.sw_ver)>1
+              name: 'F6005 Software Version has changed'
+              opdata: 'Current value: {ITEM.LASTVALUE1}'
+              priority: INFO
+        - uuid: 602a6ed76bb44ae69d4d925604b821ab
+          name: 'INFO - Software Version Build Date'
+          type: DEPENDENT
+          key: f6005.info.sw_ver_date
+          delay: '0'
+          trends: '0'
+          value_type: TEXT
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.VerDate
+          master_item:
+            key: f6005-info-raw
+        - uuid: 454e31169adb4a04836e39748e8cda86
+          name: 'INFO - Software Version Extent'
+          type: DEPENDENT
+          key: f6005.info.sw_ver_extent
+          delay: '0'
+          trends: '0'
+          value_type: TEXT
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.SoftwareVerExtent
+          master_item:
+            key: f6005-info-raw
+        - uuid: a98c873ae8eb4d56953a9a0430b1c9a0
+          name: 'INFO - Uptime'
+          type: DEPENDENT
+          key: f6005.info.uptime
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.PowerOnTime
+          master_item:
+            key: f6005-info-raw
+          triggers:
+            - uuid: d342e6828d2946efa3ae0c0e6ba73151
+              expression: last(/F6005-Exporter/f6005.info.uptime)<600
+              name: 'F6005 has been restarted (uptime < 10m)'
+              priority: INFO
+              description: 'Uptime is less than 10 minutes'
+        - uuid: 6ef423e924174a42be605ad5f2bff1a9
+          name: 'LAN - Interface Speed'
+          type: DEPENDENT
+          key: f6005.lan.if_speed
+          delay: '0'
+          units: bps
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.Speed
+            - type: JAVASCRIPT
+              parameters:
+                - |
+                  switch (value) {
+                      case '4':
+                          return 2500000000;
+                      case '3':
+                          return 1000000000;
+                      case '2':
+                          return 100000000;
+                      case '1':
+                          return 10000000;
+                      default:
+                          return 0; // Return 0 for unsupported speed values.
+                  }
+          master_item:
+            key: f6005-lan-raw
+          triggers:
+            - uuid: 62ed8fed4e364eacaf11ac2b700984b2
+              expression: change(/F6005-Exporter/f6005.lan.if_speed)<0
+              name: 'F6005 interface speed has decreased'
+              opdata: 'Current reported speed: {ITEM.LASTVALUE1}'
+              priority: WARNING
+        - uuid: 7e3293e6e5304970a55b42e81bc526f1
+          name: 'LAN - In Bytes'
+          type: DEPENDENT
+          key: f6005.lan.in_bytes
+          delay: '0'
+          units: B
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.InBytes
+          master_item:
+            key: f6005-lan-raw
+        - uuid: 42cee85ee60c4b43985be9972bec86f6
+          name: 'LAN - In Discard'
+          type: DEPENDENT
+          key: f6005.lan.in_discard
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.InDiscard
+          master_item:
+            key: f6005-lan-raw
+        - uuid: 9ec94f274525478baa440f5c172ad72c
+          name: 'LAN - In Error'
+          type: DEPENDENT
+          key: f6005.lan.in_error
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.InError
+          master_item:
+            key: f6005-lan-raw
+        - uuid: 6bfec8affe954c9b86de95e75d969e4d
+          name: 'LAN - In Multicast'
+          type: DEPENDENT
+          key: f6005.lan.in_multicast
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.InMulticast
+          master_item:
+            key: f6005-lan-raw
+        - uuid: b775e684e7b74e3087bde53df533afb8
+          name: 'LAN - In Packets'
+          type: DEPENDENT
+          key: f6005.lan.in_packets
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.InPkts
+          master_item:
+            key: f6005-lan-raw
+        - uuid: 557535996cd24ebaaa4bd92ce60ad529
+          name: 'LAN - In Unicast'
+          type: DEPENDENT
+          key: f6005.lan.in_unicast
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.InUnicast
+          master_item:
+            key: f6005-lan-raw
+        - uuid: e616489e8e51475f95d523c014695bda
+          name: 'LAN - Out Bytes'
+          type: DEPENDENT
+          key: f6005.lan.out_bytes
+          delay: '0'
+          units: B
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.OutBytes
+          master_item:
+            key: f6005-lan-raw
+        - uuid: fb413df7517146c9815671bb819b0cc9
+          name: 'LAN - Out Discard'
+          type: DEPENDENT
+          key: f6005.lan.out_discard
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.OutDiscard
+          master_item:
+            key: f6005-lan-raw
+        - uuid: 6d40cbe5b09d40bf8f5ed39bd9289b16
+          name: 'LAN - Out Error'
+          type: DEPENDENT
+          key: f6005.lan.out_errors
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.OutError
+          master_item:
+            key: f6005-lan-raw
+        - uuid: 0698db93a2424cb3804c9c16e2372259
+          name: 'LAN - Out Multicast'
+          type: DEPENDENT
+          key: f6005.lan.out_multicast
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.OutMulticast
+          master_item:
+            key: f6005-lan-raw
+        - uuid: 7d8c91b151604fcda0d34969a11f3180
+          name: 'LAN - Out Packets'
+          type: DEPENDENT
+          key: f6005.lan.out_packets
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.OutPkts
+          master_item:
+            key: f6005-lan-raw
+        - uuid: f136afe277a049eabbfc9f5af1468ed7
+          name: 'LAN - Out Unicast'
+          type: DEPENDENT
+          key: f6005.lan.out_unicast
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.OutUnicast
+          master_item:
+            key: f6005-lan-raw
+        - uuid: e1b11b5917f043d1b983efc998120910
+          name: 'PON - LOS'
+          type: DEPENDENT
+          key: f6005.pon.los
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.LosInfo
+          master_item:
+            key: f6005-pon-raw
+          triggers:
+            - uuid: 5b63fed60ea14e08993167c130bdef92
+              expression: last(/F6005-Exporter/f6005.pon.los)=1
+              name: 'PON has LOS = 1'
+              priority: HIGH
+        - uuid: 44852e2b70c049518a3a71f2706587d1
+          name: 'PON - Registration Status'
+          type: DEPENDENT
+          key: f6005.pon.RegStatus
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.RegStatus
+          master_item:
+            key: f6005-pon-raw
+        - uuid: 9e0cbb42cc8c400598ec960ba43e2ac4
+          name: 'PON - RxPower'
+          type: DEPENDENT
+          key: f6005.pon.rxpower
+          delay: '0'
+          value_type: FLOAT
+          units: dBm
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.RxPower
+          master_item:
+            key: f6005-pon-raw
+        - uuid: d2b4513b957f4158866409d4380264da
+          name: 'PON - Temperature'
+          type: DEPENDENT
+          key: f6005.pon.temperature
+          delay: '0'
+          value_type: FLOAT
+          units: C
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.Temp
+          master_item:
+            key: f6005-pon-raw
+        - uuid: 5e38b3d239244c8eae50ba6b27d7a94b
+          name: 'PON - TxPower'
+          type: DEPENDENT
+          key: f6005.pon.txpower
+          delay: '0'
+          value_type: FLOAT
+          units: dBm
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.TxPower
+          master_item:
+            key: f6005-pon-raw
+        - uuid: e26c2469a7b746a9b27fad4121cd4d06
+          name: 'PON - Uptime'
+          type: DEPENDENT
+          key: f6005.pon.uptime
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.PONOnTime
+          master_item:
+            key: f6005-pon-raw
+        - uuid: 3b5bfaf5074149a1b22c85b369802607
+          name: 'PON - Voltage'
+          type: DEPENDENT
+          key: f6005.pon.voltage
+          delay: '0'
+          value_type: FLOAT
+          units: V
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.Volt
+            - type: JAVASCRIPT
+              parameters:
+                - 'return value/1000;'
+          master_item:
+            key: f6005-pon-raw
+      discovery_rules:
+        - uuid: 4e8e9da04b3d44898db0c10e83e8b97c
+          name: F6005-INFO-Discovery
+          type: DEPENDENT
+          key: f6005-info.discovery
+          delay: '0'
+          status: DISABLED
+          item_prototypes:
+            - uuid: 84aa51cb28dd437085aefc9cd55d1738
+              name: 'System - {#METRIC}'
+              type: DEPENDENT
+              key: 'f6005-info-raw[{#METRIC}]'
+              delay: '0'
+              trends: '0'
+              value_type: TEXT
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.{#METRIC}'
+              master_item:
+                key: f6005-info-raw
+          master_item:
+            key: f6005-info-raw
+          preprocessing:
+            - type: JAVASCRIPT
+              parameters:
+                - |
+                  var data = JSON.parse(value);
+                  var result = [];
+                  
+                  for (var key in data) {
+                      if (data.hasOwnProperty(key)) {
+                          result.push({
+                              "{#METRIC}": key,
+                              "{#VALUE}": data[key]
+                          });
+                      }
+                  }
+                  
+                  return JSON.stringify(result);
+        - uuid: 60d599b1941a4c8db964b570edf34ff2
+          name: F6005-LAN-Discovery
+          type: DEPENDENT
+          key: f6005-lan.discovery
+          delay: '0'
+          status: DISABLED
+          item_prototypes:
+            - uuid: a1e9f7b6fe534db6a477e6fce0f0fe12
+              name: 'LAN - {#METRIC}'
+              type: DEPENDENT
+              key: 'f6005-lan-raw[{#METRIC}]'
+              delay: '0'
+              trends: '0'
+              value_type: TEXT
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.{#METRIC}'
+              master_item:
+                key: f6005-lan-raw
+          master_item:
+            key: f6005-lan-raw
+          preprocessing:
+            - type: JAVASCRIPT
+              parameters:
+                - |
+                  var data = JSON.parse(value);
+                  var result = [];
+                  
+                  for (var key in data) {
+                      if (data.hasOwnProperty(key)) {
+                          result.push({
+                              "{#METRIC}": key,
+                              "{#VALUE}": data[key]
+                          });
+                      }
+                  }
+                  
+                  return JSON.stringify(result);
+        - uuid: 067557f76b394d909d7e4cce63e07fb0
+          name: F6005-PON-Discovery
+          type: DEPENDENT
+          key: f6005-pon.discovery
+          delay: '0'
+          status: DISABLED
+          item_prototypes:
+            - uuid: e4dcb746514b449e92ea57231a7d1190
+              name: 'PON - {#METRIC}'
+              type: DEPENDENT
+              key: 'f6005-pon-raw[{#METRIC}]'
+              delay: '0'
+              trends: '0'
+              value_type: TEXT
+              preprocessing:
+                - type: JSONPATH
+                  parameters:
+                    - '$.{#METRIC}'
+              master_item:
+                key: f6005-pon-raw
+          master_item:
+            key: f6005-pon-raw
+          preprocessing:
+            - type: JAVASCRIPT
+              parameters:
+                - |
+                  var data = JSON.parse(value);
+                  var result = [];
+                  
+                  for (var key in data) {
+                      if (data.hasOwnProperty(key)) {
+                          result.push({
+                              "{#METRIC}": key,
+                              "{#VALUE}": data[key]
+                          });
+                      }
+                  }
+                  
+                  return JSON.stringify(result);
